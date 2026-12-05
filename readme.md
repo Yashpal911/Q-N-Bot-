@@ -1,32 +1,36 @@
-# CineMate – Movie Companion Bot | LangChain & Streamlit
+# Qn Bot – AI Question & Answer Chatbot | LangChain & Streamlit
 
-**CineMate** is a movie companion chatbot built using **Python, LangChain, Streamlit, and Ollama**. It acts as a movie expert, helping users explore movies, actors, directors, genres, reviews, and recommendations through natural language conversations.
+**Qn Bot** is an AI-powered question-and-answer chatbot built using **Python, LangChain, Streamlit, and Ollama**.
 
-The application uses a local LLM powered by Ollama and maintains conversational context using Streamlit session state, allowing users to have continuous conversations without losing previous messages during the session.
+The application allows users to ask questions and receive conversational responses from a locally running Large Language Model (LLM). Its system prompt can be customized to define the chatbot's personality, behavior, knowledge domain, and response style.
 
-This is one of my hands-on projects as I explore LangChain and learn to build LLM-powered applications.
+The application maintains conversational context using Streamlit session state, allowing users to have continuous conversations while preserving previous messages during the session.
+
+This project is part of my hands-on journey into **Generative AI and LangChain**, where I'm exploring LLM integration, prompt engineering, conversational memory, and AI-powered application development.
 
 ## Features
 
-- **Movie-focused Conversations:** Answers questions related to movies, actors, directors, genres, reviews, and recommendations.
+- **Question & Answer:** Answers user questions through natural language conversations.
+- **Customizable System Prompt:** Allows the chatbot's behavior, role, and domain to be customized through system instructions.
 - **Conversational Memory:** Maintains chat history using `st.session_state`.
-- **Domain-specific Instructions:** Uses a system prompt to keep conversations focused on movies.
-- **Local LLM Integration:** Runs language models locally through Ollama.
-- **Interactive Chat Interface:** Provides a simple and clean chat experience using Streamlit.
-- **Responsible Responses:** Instructs the model to acknowledge uncertainty instead of inventing movie information.
+- **Context-aware Responses:** Uses previous conversation messages to provide relevant follow-up answers.
+- **Local LLM Integration:** Runs language models locally through Ollama without requiring paid LLM APIs.
+- **Interactive Chat Interface:** Provides a simple and user-friendly chat experience using Streamlit.
+- **Responsible Responses:** Encourages the model to acknowledge uncertainty instead of generating misleading information.
 
 ## Tech Stack
 
 - **Python** – Core programming language
 - **LangChain** – LLM integration and message management
-- **Streamlit** – Interactive chat interface
+- **Streamlit** – Interactive chatbot interface
 - **Ollama** – Running local language models
+- **langchain-core** – Message handling and conversational structures
 - **python-dotenv** – Environment variable management
 
 ## Project Structure
 
 ```text
-CineMate/
+Qn-Bot/
 │
 ├── main.py
 ├── .env
@@ -36,13 +40,13 @@ CineMate/
 
 ## Getting Started
 
-Follow these steps to run CineMate locally.
+Follow these steps to run Qn Bot locally.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone YOUR_REPOSITORY_URL
-cd CineMate
+cd Qn-Bot
 ```
 
 ### 2. Create a Virtual Environment
@@ -91,27 +95,31 @@ ollama pull qwen3:1.7b
 streamlit run main.py
 ```
 
-CineMate will open in your default browser.
+Qn Bot will open in your default browser.
 
 ## My LangChain Learning Journey
 
-I'm actively exploring LangChain through practical implementations, learning how to integrate LLMs, manage conversations, work with prompts, and build AI-powered applications.
+I'm actively exploring LangChain through practical implementations, learning how to integrate LLMs, manage conversations, work with system prompts, and build AI-powered applications.
+
+Qn Bot is one of my hands-on projects where I explored local LLM integration, conversational memory, and customizable chatbot behavior.
 
 I'm also maintaining a separate repository to document my LangChain experiments and learning progress.
 
-**Explore my LangChain repository:**  
+**Explore my LangChain repository:**
+
 [LangChain – GitHub](https://github.com/Yashpal911/Langchain)
 
 ## Future Improvements
 
 - Persistent chat history using a database.
-- Movie information retrieval using external APIs.
-- Retrieval-Augmented Generation (RAG) for more reliable movie knowledge.
-- Streaming responses.
-- Improved conversational memory.
+- Streaming responses for a better user experience.
+- Improved conversational memory and context management.
+- Support for multiple LLM models.
+- Customizable chatbot roles and personalities.
+- Retrieval-Augmented Generation (RAG) for knowledge-based question answering.
 
 ## Feedback
 
-This project is part of my journey into Generative AI and LLM application development.
+Qn Bot is a learning project developed as part of my journey into **Generative AI, LangChain, and LLM application development**.
 
 Suggestions, improvements, and feedback are always welcome!

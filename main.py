@@ -10,7 +10,7 @@ llm_model= os.getenv('model')
 
 llm = ChatOllama(model=llm_model)
 
-st.header("CineMate - A Movie Companion Bot")
+st.header("QN Bot - A Movie Companion Bot")
 
 if "messages" not in st.session_state:
     st.session_state.messages = [
