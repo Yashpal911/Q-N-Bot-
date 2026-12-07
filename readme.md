@@ -1,125 +1,217 @@
-# Qn Bot – AI Question & Answer Chatbot | LangChain & Streamlit
+# Q-N-Bot
 
-**Qn Bot** is an AI-powered question-and-answer chatbot built using **Python, LangChain, Streamlit, and Ollama**.
+Q-N-Bot is a Python chatbot project with two Streamlit applications:
 
-The application allows users to ask questions and receive conversational responses from a locally running Large Language Model (LLM). Its system prompt can be customized to define the chatbot's personality, behavior, knowledge domain, and response style.
+- **QN Bot with tools** - a general-purpose assistant that uses a local Ollama model, Nimble web search, and WeatherAPI for current weather.
+- **QN Bot - Movie Companion** - a movie-focused chatbot that answers questions about films, actors, directors, genres, and recommendations.
 
-The application maintains conversational context using Streamlit session state, allowing users to have continuous conversations while preserving previous messages during the session.
-
-This project is part of my hands-on journey into **Generative AI and LangChain**, where I'm exploring LLM integration, prompt engineering, conversational memory, and AI-powered application development.
+Both applications use Streamlit session state to keep the conversation visible during the current browser session.
 
 ## Features
 
-- **Question & Answer:** Answers user questions through natural language conversations.
-- **Customizable System Prompt:** Allows the chatbot's behavior, role, and domain to be customized through system instructions.
-- **Conversational Memory:** Maintains chat history using `st.session_state`.
-- **Context-aware Responses:** Uses previous conversation messages to provide relevant follow-up answers.
-- **Local LLM Integration:** Runs language models locally through Ollama without requiring paid LLM APIs.
-- **Interactive Chat Interface:** Provides a simple and user-friendly chat experience using Streamlit.
-- **Responsible Responses:** Encourages the model to acknowledge uncertainty instead of generating misleading information.
+### Tool-enabled QN Bot
 
-## Tech Stack
+- Conversational responses from a locally hosted Ollama model
+- Google-compatible web search through the LangChain Nimble search tool
+- Current weather lookup by city through WeatherAPI
+- Chat history maintained in Streamlit session state
+- Agent instructions for general knowledge, real-time search, weather, and follow-up questions
 
-- **Python** – Core programming language
-- **LangChain** – LLM integration and message management
-- **Streamlit** – Interactive chatbot interface
-- **Ollama** – Running local language models
-- **langchain-core** – Message handling and conversational structures
-- **python-dotenv** – Environment variable management
+### Movie Companion
 
-## Project Structure
+- Dedicated movie-expert system prompt
+- Questions and recommendations about films, actors, directors, genres, and cinema
+- Polite refusal of unrelated topics
+- Conversation history for follow-up questions
+
+## Technology
+
+- Python 3.12
+- Streamlit
+- LangChain agents
+- LangChain Ollama
+- LangChain Nimble
+- Ollama
+- WeatherAPI
+- python-dotenv
+- Requests
+
+## Repository Structure
 
 ```text
-Qn-Bot/
-│
-├── main.py
-├── .env
+Q-N-Bot-/
+├── qn_bot_with_tools/
+│   ├── app.py          # Streamlit interface for the tool-enabled bot
+│   ├── agents.py       # Ollama model and LangChain agent configuration
+│   └── tools.py        # Nimble search and weather tools
+├── qn_bot/
+│   └── main.py         # Streamlit movie companion application
+├── .env                # Local environment variables (not committed)
 ├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## Prerequisites
 
-Follow these steps to run Qn Bot locally.
+- Python 3.10 or newer
+- [Ollama](https://ollama.com/) installed and running
+- A Nimble API key for web search
+- A WeatherAPI key for weather queries
 
-### 1. Clone the Repository
+The project was developed with Python 3.12.
 
-```bash
-git clone YOUR_REPOSITORY_URL
-cd Qn-Bot
-```
+## Installation
 
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the Virtual Environment
-
-For Windows PowerShell:
+### 1. Clone the repository
 
 ```powershell
-.venv\Scripts\Activate.ps1
+git clone https://github.com/Yashpal911/Q-N-Bot-.git
+cd Q-N-Bot-
 ```
 
-### 4. Install Dependencies
+### 2. Create and activate a virtual environment
 
-```bash
-pip install streamlit python-dotenv langchain-ollama langchain-core
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 5. Configure Environment Variables
+If PowerShell blocks activation scripts, run:
 
-Create a `.env` file in the project root directory:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install streamlit python-dotenv requests langchain langchain-core langchain-ollama langchain-nimble
+```
+
+### 4. Install an Ollama model
+
+The default configuration uses `qwen3:1.7b`:
+
+```powershell
+ollama pull qwen3:1.7b
+ollama serve
+```
+
+Keep Ollama running while using either application.
+
+## Configuration
+
+Create a `.env` file in the repository root. It is already ignored by Git.
 
 ```env
 model=qwen3:1.7b
+NIMBLE_API_KEY=your_nimble_api_key
+weather_api_key=your_weatherapi_key
 ```
 
-You can replace `qwen3:1.7b` with any compatible Ollama chat model installed on your system.
+Environment variables:
 
-### 6. Install and Run Ollama
+| Variable | Used by | Description |
+| --- | --- | --- |
+| `model` | Both applications | Ollama model name |
+| `NIMBLE_API_KEY` | Tool-enabled bot | API key for Nimble search |
+| `weather_api_key` | Tool-enabled bot | API key from WeatherAPI |
 
-Make sure [Ollama](https://ollama.com/) is installed and running.
+Use a separate API key for local development. If a key has already been shared or committed, revoke it and generate a replacement.
 
-Download your preferred model:
+## Running the Applications
 
-```bash
-ollama pull qwen3:1.7b
+Run the tool-enabled assistant:
+
+```powershell
+cd qn_bot_with_tools
+streamlit run app.py
 ```
 
-### 7. Run the Application
+Run the movie companion:
 
-```bash
+```powershell
+cd qn_bot
 streamlit run main.py
 ```
 
-Qn Bot will open in your default browser.
+Streamlit normally opens the application at `http://localhost:8501`.
 
-## My LangChain Learning Journey
+## Usage
 
-I'm actively exploring LangChain through practical implementations, learning how to integrate LLMs, manage conversations, work with system prompts, and build AI-powered applications.
+- Type a message in the chat input.
+- In the tool-enabled app, ask questions that need recent information or current weather.
+- Use the weather tool by including a city, for example: `What is the weather in Pune?`
+- Enter `end` in the tool-enabled app to stop the current interaction.
+- Use the movie companion for films and cinema-related questions.
 
-Qn Bot is one of my hands-on projects where I explored local LLM integration, conversational memory, and customizable chatbot behavior.
+## How It Works
 
-I'm also maintaining a separate repository to document my LangChain experiments and learning progress.
+The tool-enabled application initializes a `ChatOllama` model and creates a LangChain agent with two tools:
 
-**Explore my LangChain repository:**
+1. `google_search` searches the web using `NimbleSearchTool`.
+2. `weather_tool` requests current weather data from WeatherAPI.
 
-[LangChain – GitHub](https://github.com/Yashpal911/Langchain)
+Streamlit stores chat messages in `st.session_state.messages`, rebuilds the on-screen conversation on each rerun, and sends the conversation to the agent for follow-up context.
 
-## Future Improvements
+The movie companion sends the complete session message list to Ollama, including a movie-only system message.
 
-- Persistent chat history using a database.
-- Streaming responses for a better user experience.
-- Improved conversational memory and context management.
-- Support for multiple LLM models.
-- Customizable chatbot roles and personalities.
-- Retrieval-Augmented Generation (RAG) for knowledge-based question answering.
+## What I Learned and Achieved
 
-## Feedback
+This project helped me turn LLM concepts into working applications and gain practical experience with:
 
-Qn Bot is a learning project developed as part of my journey into **Generative AI, LangChain, and LLM application development**.
+- Integrating a locally hosted Large Language Model with Ollama
+- Building conversational applications using Streamlit
+- Managing chat state and conversation history with `st.session_state`
+- Designing system prompts for specific assistant personalities and responsibilities
+- Configuring LangChain agents with reusable tools
+- Calling external APIs for real-time data
+- Combining web search with an LLM instead of relying only on model knowledge
+- Handling environment variables and API keys securely with `python-dotenv`
+- Building both a general-purpose agent and a domain-specific movie assistant
+- Structuring multiple Python applications within one repository
+- Debugging module imports, package dependencies, local model setup, and API integrations
+- Understanding the difference between direct model invocation and agent-based tool execution
 
-Suggestions, improvements, and feedback are always welcome!
+Through these projects, I achieved a working proof of concept for two AI chatbot experiences: a tool-enabled general assistant and a specialized movie companion. I also learned how to connect language models to practical real-world tasks while keeping configuration and conversation behavior configurable.
+
+## Troubleshooting
+
+### Ollama is not reachable
+
+Confirm that Ollama is running:
+
+```powershell
+ollama list
+ollama serve
+```
+
+If the configured model is missing:
+
+```powershell
+ollama pull qwen3:1.7b
+```
+
+### Module import errors
+
+Activate the virtual environment and reinstall the dependencies:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install streamlit python-dotenv requests langchain langchain-core langchain-ollama langchain-nimble
+```
+
+Run each app from its own directory so its Python modules can be imported correctly.
+
+### API or tool errors
+
+- Confirm that `.env` is in the repository root.
+- Check that key names match exactly.
+- Verify that the API keys are valid and have available quota.
+- Restart Streamlit after changing `.env`.
+
+## Security
+
+Never commit real API keys or `.env` files. The repository `.gitignore` excludes `.env`, but secret values should still be managed with care. Rotate credentials immediately if a key is exposed in chat logs, screenshots, source control, or an old repository commit.

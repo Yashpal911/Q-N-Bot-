@@ -5,6 +5,13 @@ from agents import agent
 if "messages" not in st.session_state:
     st.session_state.messages=[]
 
+
+st.set_page_config(
+    page_title="QN Bot | AI Assistant",
+    page_icon="🤖",
+    layout="centered"
+)
+
 st.title("QN Bot")
 
 st.caption("AI Assistant powered by Google Search and Weather Tools")
