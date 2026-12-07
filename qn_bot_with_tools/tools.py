@@ -45,7 +45,10 @@ def weather_tool(city: str) -> str:
     """
 
     api_req = requests.get(f'https://api.weatherapi.com/v1/current.json?key={weather_api}&q={city}')
-    
-    return api_req
+
+
+    if api_req.status_code == 200:
+        return api_req.json()
+    return f"Unable to find detials for this {city}"
 
 all_tools = [google_search, weather_tool]
